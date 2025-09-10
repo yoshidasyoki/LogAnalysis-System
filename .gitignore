@@ -1,0 +1,5 @@
+# データベース関連
+docker/mysql/data/
+
+# 拡張モジュール
+src/vendor/

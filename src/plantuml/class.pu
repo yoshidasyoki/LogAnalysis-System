@@ -1,0 +1,50 @@
+@startuml
+class Main {
+  + start()
+}
+
+class Display {
+  + resultDBconnect()
+  + selectNum()
+  + showPopArticle()
+  + showTotalViews()
+}
+
+class Controller {
+  + connectDB()
+  + createTable()
+  + checkTableState()
+}
+
+class DBConnector {
+  + connectDB()
+}
+
+class TableManager {
+  + createTable()
+  + setData()
+  - isIncludeData()
+}
+
+interface Searcher {
+  + search()
+}
+
+class PopArticles {
+  + search()
+  - searchPopArticles()
+}
+
+class TotalViews {
+  + search()
+  - searchTotalViews()
+}
+
+Main ..> Display
+Main ..> Controller
+Controller ..> DBConnector
+Controller ..> TableManager
+Controller ..> Searcher
+Searcher <|.. PopArticles
+Searcher <|.. TotalViews
+@enduml
