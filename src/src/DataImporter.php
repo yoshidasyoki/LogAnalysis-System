@@ -50,7 +50,7 @@ class DataImporter
         if (!$this->hasOnly1file()) {
             throw new UnexpectedValueException('ログファイルは1件のみ格納してください');
         }
-        $logFileName = basename(glob("log_files/*")[0]);
+        $logFileName = basename(glob("log_file/*")[0]);
         if ($this->hasNotSpecialChar($logFileName)) {
             throw new UnexpectedValueException('ログデータのファイル名に使用できる文字は英数字、_(アンダーバー)、-(ハイフン)のみです。');
         }
@@ -60,7 +60,7 @@ class DataImporter
     // ログファイルが1件のみのときに処理を実行させるよう格納件数を調べる
     private function hasOnly1file(): bool
     {
-        return count(glob("log_files/*")) === 1;
+        return count(glob("log_file/*")) === 1;
     }
 
     // ファイル名に特殊文字がないことを確認する（SQLインジェクションやディレクトリトラバーサル攻撃防止のため）
