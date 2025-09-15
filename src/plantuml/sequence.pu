@@ -2,63 +2,72 @@
 hide footbox
 
 Participant Main
-Participant Display
 Participant Controller
-Participant TableManager
+Participant Display
+Participant TableCreator
+Participant DataImporter
 Participant Searcher
 Participant DBConnector
 Participant MySQL
 
 ==DB接続==
-Main -> Display : 画面表示開始
+Main -> Controller : 処理開始
+activate Controller
+
+Controller -> DBConnector : DB接続リクエスト
+activate DBConnector
+  DBConnector -> MySQL : DB接続
+  activate MySQL
+  MySQL -> DBConnector : 接続OK or NG
+  deactivate MySQL
+DBConnector -> Controller : 実行ステートメント
+
+Controller -> Display : 接続結果の表示
 activate Display
 
-Main -> Controller : DB接続リクエスト
-activate Controller
-  Controller -> DBConnector : DB接続リクエスト
-  activate DBConnector
-    DBConnector -> MySQL : DB接続
-    activate MySQL
-    MySQL -> DBConnector : 接続OK or NG
-    deactivate MySQL
-  DBConnector -> Controller : 実行ステートメント
-
-Controller -> Main : 接続結果を返す
-Main -> Display : 接続結果の表示
-
-==テーブル作成・データ登録==
-Main -> Controller : ログデータの登録
-  Controller -> TableManager : テーブル作成・データ登録をリクエスト
-  activate TableManager
-    TableManager -> DBConnector : DB接続
-      DBConnector -> MySQL : SQL文を渡す
-      activate MySQL
-      MySQL -> DBConnector : SQL文実行
-      deactivate MySQL
-    DBConnector -> TableManager : 実行ステートメントを返す
-  TableManager -> Controller : テーブル作成・データ登録完了
-  deactivate TableManager
-Controller -> Main : 結果を返す
-
-Main -> Display : 登録処理の結果表示
-
-==検索処理==
-Main -> Controller : 検索開始
-  Controller -> Searcher : 検索処理をリクエスト
-  activate Searcher
-    Searcher -> DBConnector : DB接続リクエスト
+==テーブル作成==
+Controller -> TableCreator : テーブル作成をリクエスト
+activate TableCreator
+  TableCreator -> DBConnector : DB接続
     DBConnector -> MySQL : SQL文を渡す
     activate MySQL
-    MySQL -> DBConnector : SQL文実行結果を返却
+    MySQL -> DBConnector : SQL文実行
     deactivate MySQL
-    DBConnector -> Searcher : 実行結果を返却
-    deactivate DBConnector
-  Searcher -> Controller : 処理のレスポンス
-  deactivate Searcher
-Controller -> Main : 検索結果を返す
-deactivate Controller
+  DBConnector -> TableCreator : 実行ステートメントを返す
+TableCreator -> Controller : テーブル作成完了 or 失敗
+deactivate TableCreator
+Controller -> Display : 結果の表示
 
-Main -> Display : 検索結果の表示
+==データ登録==
+Controller -> DataImporter : データ読込みをリクエスト
+activate DataImporter
+  DataImporter -> DBConnector : DB接続
+    DBConnector -> MySQL : SQL文を渡す
+    activate MySQL
+    MySQL -> DBConnector : SQL文実行
+    deactivate MySQL
+  DBConnector -> DataImporter : 実行ステートメントを返す
+DataImporter -> Controller : データ読込み完了 or 失敗
+deactivate DataImporter
+Controller -> Display : 結果の表示
+
+==検索処理==
+Controller -> Searcher : 検索処理をリクエスト
+activate Searcher
+  Searcher -> DBConnector : DB接続リクエスト
+  DBConnector -> MySQL : SQL文を渡す
+  activate MySQL
+  MySQL -> DBConnector : SQL文実行結果を返却
+  deactivate MySQL
+  DBConnector -> Searcher : 実行結果を返却
+  deactivate DBConnector
+Searcher -> Controller : 処理のレスポンス
+deactivate Searcher
+
+Controller -> Display : 検索結果の表示
 deactivate Display
+Controller -> Main : 処理終了
+
+deactivate Controller
 
 @enduml

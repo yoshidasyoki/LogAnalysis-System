@@ -20,10 +20,13 @@ class DBConnector {
   + connectDB()
 }
 
-class TableManager {
+class DataImporter {
+  + importLogData()
+}
+
+class TableCreator {
   + createTable()
-  + setData()
-  - isIncludeData()
+  - hasRecode()
 }
 
 interface Searcher {
@@ -40,10 +43,11 @@ class TotalViews {
   - searchTotalViews()
 }
 
-Main ..> Display
 Main ..> Controller
+Controller ..> Display
 Controller ..> DBConnector
-Controller ..> TableManager
+Controller ..> TableCreator
+Controller ..> DataImporter
 Controller ..> Searcher
 Searcher <|.. PopArticles
 Searcher <|.. TotalViews

@@ -2,10 +2,12 @@
 left to right direction
 
 actor user as u
+actor system as s
 
 rectangle {
   u --> (総閲覧数の検索を行う)
   u --> (人気記事の検索を行う)
-  u --> (データを格納)
+  s --> (テーブル作成)
+  s --> (ログファイルのテーブル登録)
 }
 @enduml
