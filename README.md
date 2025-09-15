@@ -51,13 +51,19 @@ docker compose up -d
 ```
 docker compose exec app bash
 ```
-そして以下のコマンドを実行して必要なライブラリのダウンロードを行います。
+そして以下のコマンドを実行して必要なライブラリのインストールを行います。
 ```
 composer require
 ```
-ダウンロード完了のメッセージが出たら以下のコマンドを入力するとログ解析システムを起動させることができます。
+コマンド実行後、以下のような画面が出てきたら最初に「Enterキー」を、次に「yes」と入力するとインストールを行うことができます。
 ```
-php src/analysis.php
+Search for a package: （「Enterキー」を押す）
+The package you required is recommended to be placed in require-dev (because it is tagged as "") but you did not use --dev.
+Do you want to re-run the command with --dev? [yes]? （「yes」と入力）
+```
+インストール完了のメッセージが出たら以下のコマンドを入力するとログ解析システムを起動させることができます。
+```
+php src/index.php
 ```
 
 こちらのページでも
