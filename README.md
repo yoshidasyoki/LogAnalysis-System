@@ -29,12 +29,17 @@ https://wikitech.wikimedia.org/wiki/Data_Platform/Data_Lake/Traffic/Pageviews
 > このシステムを利用するには**docker**が必要になります。また以下の操作は**Linux環境**にて実行してください。
 
 ### 1. セットアップ
-ローカルの任意の場所にクローンしたら、まずは解析したいログファイルをproject1/src/log_fileディレクトリ下に**1件のみ**格納してください。
+ローカルの任意の場所にクローンしたら、まずは解析したいログファイルをLogAnalysis-System/src/log_fileディレクトリ下に**1件のみ**格納してください。
 ログファイルはこちらのページからダウンロードできます：https://dumps.wikimedia.org/other/pageviews/  
 ※ インストール時にはサンプルのログファイル（ファイル名：sample、ドメインコードが「ja」と「en」のデータを格納）が格納されています。必要に応じて解析したいログファイルに置き換えてください。  
 ※ ログファイルを置き換える際は必ず**解凍を行ったもの**を格納してください。 
 
-次にproject1ディレクトリ下に移動し、以下のコマンドを実行して環境構築（dockerのイメージ生成とコンテナの作成・起動）を行います。
+次にLogAnalysis-Systemディレクトリ下に移動し、以下のコマンドを実行して環境構築（dockerのイメージ生成とコンテナの作成・起動）を行います。  
+
+LogAnalysis-Systemディレクトリ下へ移動
+```
+cd LogAnalysis-System
+```
 
 dockerイメージのビルド
 ```
@@ -141,18 +146,18 @@ docker image ls
 実行結果はこのように表示されます。
 ```
 REPOSITORY           TAG          IMAGE ID       CREATED        SIZE
-project1-app         latest       4cf197022d79   2 hours ago    727MB
-project1-db          latest       eeae7ea0e3ea   7 days ago     1.07GB
+LogAnalysis-System-app         latest       4cf197022d79   2 hours ago    727MB
+LogAnalysis-System-db          latest       eeae7ea0e3ea   7 days ago     1.07GB
 ```
 
-このうちの「project1-app」と「project1-db」はログ解析システム使用によって生成されたものなので削除を行います。以下のコマンドのように該当のイメージIDを指定することで削除できます。
+このうちの「LogAnalysis-System-app」と「LogAnalysis-System-db」はログ解析システム使用によって生成されたものなので削除を行います。以下のコマンドのように該当のイメージIDを指定することで削除できます。
 ```
 docker image rm 4cf197022d79 eeae7ea0e3ea
 ```
 **2. ファイルの削除**
 以下のコマンドでログ解析システムの関連コードをすべて削除します。一部、削除に権限が必要なファイルが含まれていることがあるのでsudoでの削除をおススメします。
 ```
-sudo rm -rf project1
+sudo rm -rf LogAnalysis-System
 ```
 
 以上の手順でログ解析システムを完全に削除することができます。
