@@ -4,7 +4,7 @@
 
 コマンドライン上で対話的に操作することのできる、「wikipediaのログ解析システム」を作成しました。
 以下のページに開発の足跡を記載しています。  
-https://www.notion.so/23d465c59ef380539620cbd826e5b9f2
+https://qiita.com/yoshikingcorporation/private/6de3fa3961634424dcb3
 
 ## 作成したもの
 作成したログ解析システムについて簡単に紹介します。
